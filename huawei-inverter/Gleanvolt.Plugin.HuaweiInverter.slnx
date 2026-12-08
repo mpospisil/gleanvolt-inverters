@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Gleanvolt.Plugin.HuaweiInverter/Gleanvolt.Plugin.HuaweiInverter.csproj" />
+  <Project Path="tests/Gleanvolt.Plugin.HuaweiInverter.Tests/Gleanvolt.Plugin.HuaweiInverter.Tests.csproj" />
+</Solution>

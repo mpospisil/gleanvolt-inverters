@@ -25,10 +25,11 @@ Register addresses, the Power Control block's field order and widths, and severa
 from that integration's `plugin_solax.py` rather than from a SolaX document, because no such document is publicly
 available. They travelled here with the driver Gleanvolt had built in, which carried the same attribution:
 
-- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/InverterControlRegister.cs`
-- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/InverterPowerControlMode.cs`
-- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/InverterPowerControlSetType.cs`
-- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/PowerControlPayload.cs`
+- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/Driver/InverterControlRegister.cs`
+- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/Driver/InverterPowerControlMode.cs`
+- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/Driver/InverterPowerControlSetType.cs`
+- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/Driver/PowerControlPayload.cs`
+- `solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/Driver/SolaxModels.cs` (the serial-number prefixes, from `async_determineInverterType`)
 
 Individual register addresses are facts about hardware and not themselves copyrightable, and the implementation here is
 independent: different language, different architecture, different control logic. The attribution is given

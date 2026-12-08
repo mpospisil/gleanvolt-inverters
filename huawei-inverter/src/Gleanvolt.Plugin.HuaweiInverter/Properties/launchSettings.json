@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Gleanvolt.Plugin.HuaweiInverter": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:8108",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

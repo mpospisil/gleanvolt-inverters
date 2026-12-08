@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    SolaX's hybrid inverters (X1/X3 Hybrid G4 and the families that share its registers) as a Gleanvolt inverter plugin,
+    over Modbus TCP: a port of the driver built into Gleanvolt up to 1.4 (HuaweiInverterDriver), on the MIT
+    Gleanvolt.Modbus client.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-huawei-inverter</UserSecretsId>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The inverter plugin host, from nuget.org: everything but the device. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Inverters.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.HuaweiInverter.Tests" />
+  </ItemGroup>
+
+</Project>

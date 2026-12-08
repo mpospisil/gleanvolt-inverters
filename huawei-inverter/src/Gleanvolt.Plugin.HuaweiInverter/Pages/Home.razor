@@ -1,0 +1,53 @@
+@page "/"
+@implements IDisposable
+@inject HuaweiInverter Inverter
+@inject HuaweiSearch Search
+@inject PluginSettings Settings
+
+@*
+    The Huawei plugin's page: the shared frame, with "expected, not verified" and the model under the reading; then
+    how the inverter is reached, its address, port and unit id, and the search.
+*@
+
+<PluginFrame>
+    <ChildContent>
+        <p class="warning" id="not-verified">@PageText.NotVerified</p>
+        <dl id="huawei">
+            <dt>@PageText.Model</dt>
+            <dd id="model">@(Inverter.Model ?? PageText.NotReadYet)</dd>
+        </dl>
+    </ChildContent>
+    <Settings>
+        <section id="topology-section">
+            <h2>@PageText.Topology</h2>
+            <p class="muted">@PageText.TopologyIntro</p>
+            <select id="topology" value="@(Settings.Get("topology").Current ?? HuaweiSun2000Driver.DongleTopology)" @onchange="SetTopology">
+                <option value="@HuaweiSun2000Driver.DongleTopology">@PageText.Dongle</option>
+                <option value="@HuaweiSun2000Driver.EmmaTopology">@PageText.Emma</option>
+            </select>
+        </section>
+
+        <AddressSection Check="CheckAsync" PortHint="@PageText.PortHint" />
+        <SearchSection Find="Search.FindAsync" />
+    </Settings>
+</PluginFrame>
+
+@code {
+    protected override void OnInitialized() => Inverter.Changed += Refresh;
+
+    public void Dispose() => Inverter.Changed -= Refresh;
+
+    // The viewer's culture, for the renders the inverter's reads ask for from their own thread.
+    private readonly ViewerCulture _viewer = new();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private Task<string> CheckAsync(DeviceAddress address, byte unitId) =>
+        Inverter.CheckAsync(address, unitId, CancellationToken.None);
+
+    // Read at start: the driver is built for one topology.
+    private void SetTopology(ChangeEventArgs change) =>
+        Settings.Get("topology").Save(change.Value?.ToString() == HuaweiSun2000Driver.EmmaTopology
+            ? HuaweiSun2000Driver.EmmaTopology
+            : HuaweiSun2000Driver.DongleTopology);
+}

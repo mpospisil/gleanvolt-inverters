@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="NotReadYet" xml:space="preserve"><value>zatím nepřečteno</value></data>
+  <data name="NotVerified" xml:space="preserve"><value>Očekáváno, neověřeno na hardwaru: plugin se drží registrů, které Huawei dokumentuje, a nikdo ho na SUN2000 zatím nespustil. Vyzkoušejte ho nejdřív s Gleanvoltem ve zkušebním režimu (dry run); pomůže i snímek registrů z vašeho střídače.</value></data>
+  <data name="Topology" xml:space="preserve"><value>Jak se ke střídači připojit</value></data>
+  <data name="TopologyIntro" xml:space="preserve"><value>Přes vlastní SDongle střídače, nebo přes EMMA, která pak hlásí síť. Projeví se po restartu pluginu.</value></data>
+  <data name="Dongle" xml:space="preserve"><value>SDongle</value></data>
+  <data name="Emma" xml:space="preserve"><value>EMMA</value></data>
+  <data name="PortHint" xml:space="preserve"><value>Modbus TCP: 502. Modbus TCP musí být zapnutý v aplikaci FusionSolar (nastavení SDonglu nebo EMMA). Unit ID: střídače, přes SDongle 1; za EMMA ten, který EMMA přidělila.</value></data>
+  <data name="AddressHeading" xml:space="preserve"><value>Adresa střídače</value></data>
+  <data name="AddressAccepted" xml:space="preserve"><value>Uloženo. Střídač odpovídá: {0}</value></data>
+  <data name="AddressNotChecked" xml:space="preserve"><value>Uloženo, ale střídač neodpověděl: {0}</value></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Najít střídač</value></data>
+  <data name="SearchIntro" xml:space="preserve"><value>Prohledá domácí síť tohoto počítače a najde SUN2000 za jeho SDonglem. Síť /24 trvá až minutu.</value></data>
+  <data name="FoundNothing" xml:space="preserve"><value>Nic neodpovědělo jako SUN2000. Je na SDonglu zapnutý Modbus TCP?</value></data>
+</root>
