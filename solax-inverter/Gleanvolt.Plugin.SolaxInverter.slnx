@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Gleanvolt.Plugin.SolaxInverter/Gleanvolt.Plugin.SolaxInverter.csproj" />
+  <Project Path="tests/Gleanvolt.Plugin.SolaxInverter.Tests/Gleanvolt.Plugin.SolaxInverter.Tests.csproj" />
+</Solution>

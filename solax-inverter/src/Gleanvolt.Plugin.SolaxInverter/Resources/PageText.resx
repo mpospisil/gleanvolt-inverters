@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Model" xml:space="preserve"><value>Model</value></data>
+  <data name="NotReadYet" xml:space="preserve"><value>not read yet</value></data>
+  <data name="PortHint" xml:space="preserve"><value>Modbus TCP: 502, unless it was changed in the inverter's settings. Modbus TCP must be enabled on the inverter (or its dongle).</value></data>
+  <data name="AddressHeading" xml:space="preserve"><value>The inverter's address</value></data>
+  <data name="AddressAccepted" xml:space="preserve"><value>Saved. The inverter answers: {0}</value></data>
+  <data name="AddressNotChecked" xml:space="preserve"><value>Saved, but the inverter did not answer: {0}</value></data>
+  <data name="SearchHeading" xml:space="preserve"><value>Find the inverter</value></data>
+  <data name="SearchIntro" xml:space="preserve"><value>Searches this machine's home network for a SolaX inverter. A /24 takes up to a minute.</value></data>
+  <data name="FoundNothing" xml:space="preserve"><value>Nothing answered as a SolaX inverter. Is Modbus TCP enabled on it?</value></data>
+</root>

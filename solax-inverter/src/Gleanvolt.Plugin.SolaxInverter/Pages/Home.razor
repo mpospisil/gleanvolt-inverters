@@ -1,0 +1,36 @@
+@page "/"
+@implements IDisposable
+@inject SolaxInverter Inverter
+@inject SolaxSearch Search
+
+@*
+    The SolaX inverter plugin's page: the shared frame, with the model and serial number under the reading; then the
+    inverter's address, port and unit id, and the search.
+*@
+
+<PluginFrame>
+    <ChildContent>
+        <dl id="solax">
+            <dt>@PageText.Model</dt>
+            <dd id="model">@(SolaxInverter.ModelOf(Inverter.SerialNumber) ?? PageText.NotReadYet) <span class="muted">@Inverter.SerialNumber</span></dd>
+        </dl>
+    </ChildContent>
+    <Settings>
+        <AddressSection Check="CheckAsync" PortHint="@PageText.PortHint" />
+        <SearchSection Find="Search.FindAsync" />
+    </Settings>
+</PluginFrame>
+
+@code {
+    protected override void OnInitialized() => Inverter.Changed += Refresh;
+
+    public void Dispose() => Inverter.Changed -= Refresh;
+
+    // The viewer's culture, for the renders the inverter's reads ask for from their own thread.
+    private readonly ViewerCulture _viewer = new();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private Task<string> CheckAsync(DeviceAddress address, byte unitId) =>
+        Inverter.CheckAsync(address, unitId, CancellationToken.None);
+}

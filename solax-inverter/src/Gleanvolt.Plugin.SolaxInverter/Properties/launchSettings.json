@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Gleanvolt.Plugin.SolaxInverter": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:8107",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
