@@ -176,6 +176,33 @@ public sealed class SolaxInverterTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task An_address_that_answers_as_the_charger_is_a_problem_and_feeds_no_reading()
+    {
+        // The charger at the inverter's address (.6 for .10): its registers read, its serial number is refused.
+        await using var charger = new FakeModbusServer();
+        Fill(charger);
+        foreach (var (address, value) in SolaxConformanceTests.Load("solax-ev-charger.json").Input)
+        {
+            charger.Input[address] = value;
+        }
+
+        _harness.Settings.Address.Save($"127.0.0.1:{charger.Port}");
+
+        await Assert.ThrowsAnyAsync<Exception>(() => _solax.ReadAsync(CancellationToken.None));
+        Assert.False(_solax.Status?.Healthy);
+        Assert.True(_solax.Status?.NeedsOwner);
+        Assert.Contains("not as a SolaX inverter", _solax.Status?.Message, StringComparison.Ordinal);
+        Assert.Null(_solax.LastReading);
+
+        // The right address: read, and healthy.
+        _harness.Settings.Address.Save($"127.0.0.1:{_box.Port}");
+        var reading = await _solax.ReadAsync(CancellationToken.None);
+
+        Assert.Equal(63, reading.BatterySocPercent);
+        Assert.True(_solax.Status?.Healthy);
+    }
+
+    [Fact]
     public async Task The_search_recognises_a_solax_inverter_by_its_serial()
     {
         await using var charger = new FakeModbusServer();

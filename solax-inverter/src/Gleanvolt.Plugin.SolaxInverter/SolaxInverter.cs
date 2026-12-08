@@ -22,6 +22,11 @@ public sealed class SolaxInverter : PluginInverter, IRegisterSnapshotSource
     public const string DriverId = "solax";
     public const string DeviceName = "SolaX inverter";
 
+    /// <summary>The status when the address answers, but as something else: the charger, most likely.</summary>
+    public static readonly Words NotSolax = new(
+        "The address answers, but not as a SolaX inverter: is it the charger's? Check the address on this page.",
+        "Adresa odpovídá, ale ne jako střídač SolaX: není to adresa nabíječky? Zkontrolujte adresu na této stránce.");
+
     private static readonly InverterFeatures SolaxFeatures = new(HasBatteryHold: true, HasPhaseOutput: true, HasExportControl: true);
 
     private readonly ModbusDevice _device;
@@ -30,6 +35,7 @@ public sealed class SolaxInverter : PluginInverter, IRegisterSnapshotSource
     private readonly ILogger<SolaxInverter> _logger;
     private readonly SolaxInverterDriver _driver;
     private volatile string? _serial;
+    private volatile bool _recognised;
 
     public SolaxInverter(ModbusDevice device, PluginSettings settings, DeviceStateStore state, TimeProvider time, ILoggerFactory loggers)
     {
@@ -78,6 +84,7 @@ public sealed class SolaxInverter : PluginInverter, IRegisterSnapshotSource
         {
             // Before the driver, which wraps any failure of its read in one of its own.
             _ = _device.Address ?? throw new NoAddressException();
+            await RecogniseOnceAsync(cancellationToken).ConfigureAwait(false);
 
             var read = await _driver.ReadAsync(cancellationToken).ConfigureAwait(false);
             await ReadSerialOnceAsync(cancellationToken).ConfigureAwait(false);
@@ -98,6 +105,12 @@ public sealed class SolaxInverter : PluginInverter, IRegisterSnapshotSource
         catch (NoAddressException)
         {
             Problem(InverterText.NoAddress, ProviderStatusCodes.NotSetUp, needsOwner: true);
+            throw;
+        }
+        catch (NotSolaxException)
+        {
+            _logger.LogWarning("The inverter's address answers, but not as a SolaX inverter.");
+            Problem(NotSolax, ProviderStatusCodes.NotSetUp, needsOwner: true);
             throw;
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
@@ -174,6 +187,22 @@ public sealed class SolaxInverter : PluginInverter, IRegisterSnapshotSource
             return $"{ModelOf(serial) ?? "SolaX inverter"}{(serial is null ? string.Empty : $" ({serial})")}, {probe.Value} %";
         }, cancellationToken);
 
+    // Once per address, the probe the Test uses: the charger's registers read too, and junk must not reach Gleanvolt.
+    private async Task RecogniseOnceAsync(CancellationToken cancellationToken)
+    {
+        if (_recognised)
+        {
+            return;
+        }
+
+        if (!(await _driver.ProbeAsync(cancellationToken).ConfigureAwait(false)).Recognised)
+        {
+            throw new NotSolaxException();
+        }
+
+        _recognised = true;
+    }
+
     private async Task ReadSerialOnceAsync(CancellationToken cancellationToken)
     {
         if (_serial is not null)
@@ -200,9 +229,12 @@ public sealed class SolaxInverter : PluginInverter, IRegisterSnapshotSource
     private void AddressChanged()
     {
         _serial = null;
+        _recognised = false;
         RaiseDeviceChanged();
         RaiseChanged();
     }
+
+    private sealed class NotSolaxException() : Exception("The address answers, but not as a SolaX inverter.");
 
     private static TimeSpan? Seconds(string? value) =>
         Number(value) is { } seconds and > 0 ? TimeSpan.FromSeconds(seconds) : null;
