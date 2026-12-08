@@ -1,0 +1,11 @@
+<Solution>
+  <!-- Every inverter at once, for CI. Each inverter also has a solution of its own in its folder. -->
+  <Folder Name="/huawei-inverter/">
+    <Project Path="huawei-inverter/src/Gleanvolt.Plugin.HuaweiInverter/Gleanvolt.Plugin.HuaweiInverter.csproj" />
+    <Project Path="huawei-inverter/tests/Gleanvolt.Plugin.HuaweiInverter.Tests/Gleanvolt.Plugin.HuaweiInverter.Tests.csproj" />
+  </Folder>
+  <Folder Name="/solax-inverter/">
+    <Project Path="solax-inverter/src/Gleanvolt.Plugin.SolaxInverter/Gleanvolt.Plugin.SolaxInverter.csproj" />
+    <Project Path="solax-inverter/tests/Gleanvolt.Plugin.SolaxInverter.Tests/Gleanvolt.Plugin.SolaxInverter.Tests.csproj" />
+  </Folder>
+</Solution>

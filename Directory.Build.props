@@ -1,0 +1,22 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <Authors>Martin Pospisil</Authors>
+    <Copyright>Copyright (c) 2026 Martin Pospisil</Copyright>
+
+    <!--
+      The Gleanvolt SDK every plugin is built on, from nuget.org: the inverter contract 1.0, Gleanvolt.Inverters.Hosting
+      and the shared Gleanvolt.Devices.Hosting are first in 1.5.0-preview.3. Until it is on nuget.org, pack it from
+      Gleanvolt's source into artifacts/feed (README.md, "Building").
+    -->
+    <GleanvoltSdkVersion>1.5.0-preview.3</GleanvoltSdkVersion>
+
+    <!-- A plugin's own version: 0.0.0-dev in a plain build; the release workflow passes the tag's. -->
+    <Version Condition="'$(Version)' == ''">0.0.0-dev</Version>
+  </PropertyGroup>
+</Project>
