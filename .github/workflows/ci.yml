@@ -21,6 +21,7 @@ jobs:
         include:
           - { name: solax-inverter, project: SolaxInverter }
           - { name: huawei-inverter, project: HuaweiInverter }
+          - { name: goodwe-inverter, project: GoodweInverter }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
@@ -36,6 +37,7 @@ jobs:
         include:
           - { name: solax-inverter, project: SolaxInverter, section: SolaxInverter, port: 8107 }
           - { name: huawei-inverter, project: HuaweiInverter, section: HuaweiInverter, port: 8108 }
+          - { name: goodwe-inverter, project: GoodweInverter, section: GoodweInverter, port: 8109 }
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3

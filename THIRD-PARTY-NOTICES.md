@@ -35,3 +35,18 @@ Individual register addresses are facts about hardware and not themselves copyri
 independent: different language, different architecture, different control logic. The attribution is given
 regardless: assembling and verifying a map like this against real firmware is the substantial work, and the upstream
 project's licence costs nothing to honour.
+
+## Derived material: the GoodWe inverter's register map
+
+Not dependencies (nothing from either project is linked, packaged or shipped), but the GoodWe ET's register addresses,
+widths, scales and signs were read from them, and the two were checked against each other.
+
+| Source | Licence | Copyright |
+|---|---|---|
+| [evcc-io/evcc](https://github.com/evcc-io/evcc), `templates/definition/meter/goodwe-hybrid.yaml` | MIT | evcc.io (andig, naltatis, premultiply) |
+| [marcelblijleven/goodwe](https://github.com/marcelblijleven/goodwe), `goodwe/et.py` and `goodwe/inverter.py` | MIT | 2021 Marcel Blijleven |
+
+What was taken: the device information block (model and serial at 35011 and 35003), the PV, output-per-phase and
+battery power registers, the smart meter's active power, the state of charge, the export limit and its switch
+(47510, 47509), and the EMS mode and power (47511, 47512) with evcc's way of holding the battery (mode 2 at 0 W). Used
+in `goodwe-inverter/src/Gleanvolt.Plugin.GoodweInverter/Driver/GoodweRegisterMap.cs`; the implementation is independent.
