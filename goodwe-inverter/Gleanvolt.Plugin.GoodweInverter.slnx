@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Gleanvolt.Plugin.GoodweInverter/Gleanvolt.Plugin.GoodweInverter.csproj" />
+  <Project Path="tests/Gleanvolt.Plugin.GoodweInverter.Tests/Gleanvolt.Plugin.GoodweInverter.Tests.csproj" />
+</Solution>

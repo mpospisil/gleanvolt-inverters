@@ -1,0 +1,79 @@
+@using System.Net
+@inject PluginSettings Settings
+
+@*
+    The plugin's own search for its inverter: this machine's networks, or one the owner types, searched the way the
+    plugin finds its inverter (Find). "Use" saves the address; the address section shows it.
+*@
+
+<section id="search-section">
+    <h2>@PageText.SearchHeading</h2>
+    <p class="muted">@PageText.SearchIntro</p>
+
+    <label for="network">@DeviceText.Network</label>
+    <input id="network" type="text" @bind="_network" placeholder="@string.Join(", ", LanScan.OwnNetworks())" disabled="@_busy" />
+
+    <div class="actions">
+        <button type="button" id="search" disabled="@_busy" @onclick="SearchAsync">@DeviceText.Search</button>
+    </div>
+
+    @if (_message is { } message)
+    {
+        <p id="search-message" class="@(_messageIsError ? "error" : "muted")">@message</p>
+    }
+
+    @if (_found is { Count: > 0 } found)
+    {
+        <ul id="search-results">
+            @foreach (var device in found)
+            {
+                <li>
+                    <code>@device.Address</code> — @device.Description
+                    <button type="button" class="secondary" @onclick="() => Use(device)">@DeviceText.Use</button>
+                </li>
+            }
+        </ul>
+    }
+</section>
+
+@code {
+    /// <summary>Finds the inverter among these hosts: what answered as it, and where.</summary>
+    [Parameter, EditorRequired] public Func<IReadOnlyList<IPAddress>, CancellationToken, Task<IReadOnlyList<FoundDevice>>> Find { get; set; } = default!;
+
+    private string _network = string.Empty;
+    private bool _busy;
+    private Words? _message;
+    private bool _messageIsError;
+    private IReadOnlyList<FoundDevice>? _found;
+
+    private async Task SearchAsync()
+    {
+        var networks = _network.Trim().Length > 0 ? [_network.Trim()] : LanScan.OwnNetworks();
+        var hosts = networks.Select(LanScan.Hosts).ToList();
+
+        if (hosts.Count == 0 || hosts.Any(list => list is null))
+        {
+            _messageIsError = true;
+            _message = DeviceText.BadNetwork;
+            return;
+        }
+
+        _busy = true;
+        _found = null;
+        _messageIsError = false;
+        _message = DeviceText.Searching.Format(string.Join(", ", networks));
+        StateHasChanged();
+
+        try
+        {
+            _found = await Find([.. hosts.SelectMany(list => list!)], CancellationToken.None);
+            _message = _found.Count == 0 ? Words.From(PageText.ResourceManager, nameof(PageText.FoundNothing)) : DeviceText.Found.Format(_found.Count);
+        }
+        finally
+        {
+            _busy = false;
+        }
+    }
+
+    private void Use(FoundDevice device) => Settings.Address.Save(device.Address.ToString());
+}

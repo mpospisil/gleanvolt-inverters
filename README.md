@@ -10,6 +10,7 @@ An inverter fix ships here, without a Gleanvolt release.
 |---|---|---|---|---|
 | [solax-inverter](solax-inverter/README.md) | SolaX X1/X3 hybrid (Gen4 and later) | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-solax-inverter` | 8107 |
 | [huawei-inverter](huawei-inverter/README.md) | Huawei SUN2000 with a battery (expected, not verified) | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-huawei-inverter` | 8108 |
+| [goodwe-inverter](goodwe-inverter/README.md) | GoodWe ET hybrid with a battery (expected, not verified) | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-goodwe-inverter` | 8109 |
 
 Each is released on its own, by a tag `<name>-v<version>` such as `solax-inverter-v1.0.0`, through
 [gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,
@@ -19,8 +20,8 @@ folder's README says how to run it. Gleanvolt 1.5 or later (inverter contract 1.
 ## What a plugin must never leave behind
 
 What a plugin holds on the inverter ends on its own if Gleanvolt goes away. SolaX's battery hold is a timed command the
-plugin stops renewing; Huawei's is a lasting limit the plugin writes back after 2 minutes without a word from
-Gleanvolt and when it stops, and after a crash at its next start. A command Gleanvolt marks as dry run writes nothing.
+plugin stops renewing; Huawei's and GoodWe's are lasting settings the plugin writes back after 2 minutes without a
+word from Gleanvolt and when it stops, and after a crash at its next start. A command Gleanvolt marks as dry run writes nothing.
 
 ## Layout: a solution per inverter
 
@@ -40,7 +41,11 @@ own unchanged.
 
 ## Your own inverter, in your own repository
 
-Start from a folder here and follow the
+With an AI agent (Claude Code, Codex, Cursor and others), the
+[`gleanvolt-inverter-plugin`](https://github.com/mpospisil/gleanvolt/tree/main/skills/gleanvolt-inverter-plugin)
+skill walks it through writing a plugin for your inverter, proving it on the device, and opening a pull request here.
+
+By hand, start from a folder here and follow the
 [Gleanvolt.Inverters.Hosting README](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Inverters.Hosting/README.md).
 The contract is in Gleanvolt's [docs/PROVIDERS.md](https://github.com/mpospisil/gleanvolt/blob/main/docs/PROVIDERS.md#the-inverter-kind).
 An inverter worth having here is welcome as a pull request.
@@ -68,4 +73,4 @@ NUGET_PACKAGES=$PWD/artifacts/packages dotnet test Gleanvolt.Inverters.slnx
 Restore a local pack into a package folder of its own (`NUGET_PACKAGES`, git-ignored): in the shared cache it would
 stand in for the released package of the same version long after that is on nuget.org.
 
-MIT licensed; see `THIRD-PARTY-NOTICES.md` for what it builds on and the SolaX register map's attribution.
+MIT licensed; see `THIRD-PARTY-NOTICES.md` for what it builds on and the SolaX and GoodWe register maps' attribution.

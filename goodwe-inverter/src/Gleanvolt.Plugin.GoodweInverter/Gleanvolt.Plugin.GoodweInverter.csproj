@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    GoodWe's ET hybrid inverters (and the EH, BH and BT that share its registers) as a Gleanvolt inverter plugin, over
+    Modbus TCP, on the MIT Gleanvolt.Modbus client.
+  -->
+  <PropertyGroup>
+    <UserSecretsId>gleanvolt-plugin-goodwe-inverter</UserSecretsId>
+    <RequiresAspNetWebAssets>true</RequiresAspNetWebAssets>
+  </PropertyGroup>
+
+  <!-- The inverter plugin host, from nuget.org: everything but the device. -->
+  <ItemGroup>
+    <PackageReference Include="Gleanvolt.Inverters.Hosting" Version="$(GleanvoltSdkVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Gleanvolt.Plugin.GoodweInverter.Tests" />
+  </ItemGroup>
+
+</Project>

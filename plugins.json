@@ -1,4 +1,5 @@
 [
   { "name": "solax-inverter", "project": "SolaxInverter", "section": "SolaxInverter", "port": 8107, "kind": "inverter", "winget": false },
-  { "name": "huawei-inverter", "project": "HuaweiInverter", "section": "HuaweiInverter", "port": 8108, "kind": "inverter", "winget": false }
+  { "name": "huawei-inverter", "project": "HuaweiInverter", "section": "HuaweiInverter", "port": 8108, "kind": "inverter", "winget": false },
+  { "name": "goodwe-inverter", "project": "GoodweInverter", "section": "GoodweInverter", "port": 8109, "kind": "inverter", "winget": false }
 ]
