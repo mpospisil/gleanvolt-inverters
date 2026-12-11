@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "Gleanvolt.Plugin.GoodweInverter": {
+      "commandName": "Project",
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:8109",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}

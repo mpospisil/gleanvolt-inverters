@@ -1,0 +1,37 @@
+@page "/"
+@implements IDisposable
+@inject GoodweInverter Inverter
+@inject GoodweSearch Search
+
+@*
+    The GoodWe plugin's page: the shared frame, with "expected, not verified" and the model under the reading; then
+    the inverter's address, port and unit id, and the search.
+*@
+
+<PluginFrame>
+    <ChildContent>
+        <p class="warning" id="not-verified">@PageText.NotVerified</p>
+        <dl id="goodwe">
+            <dt>@PageText.Model</dt>
+            <dd id="model">@(Inverter.Model ?? PageText.NotReadYet)</dd>
+        </dl>
+    </ChildContent>
+    <Settings>
+        <AddressSection Check="CheckAsync" PortHint="@PageText.PortHint" DefaultUnitId="GoodweRegisterMap.DefaultUnitId" />
+        <SearchSection Find="Search.FindAsync" />
+    </Settings>
+</PluginFrame>
+
+@code {
+    protected override void OnInitialized() => Inverter.Changed += Refresh;
+
+    public void Dispose() => Inverter.Changed -= Refresh;
+
+    // The viewer's culture, for the renders the inverter's reads ask for from their own thread.
+    private readonly ViewerCulture _viewer = new();
+
+    private void Refresh() => _ = InvokeAsync(_viewer.Wrap(StateHasChanged));
+
+    private Task<string> CheckAsync(DeviceAddress address, byte unitId) =>
+        Inverter.CheckAsync(address, unitId, CancellationToken.None);
+}
