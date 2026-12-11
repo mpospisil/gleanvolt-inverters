@@ -40,7 +40,11 @@ own unchanged.
 
 ## Your own inverter, in your own repository
 
-Start from a folder here and follow the
+With an AI agent (Claude Code, Codex, Cursor and others), the
+[`gleanvolt-inverter-plugin`](https://github.com/mpospisil/gleanvolt/tree/main/skills/gleanvolt-inverter-plugin)
+skill walks it through writing a plugin for your inverter, proving it on the device, and opening a pull request here.
+
+By hand, start from a folder here and follow the
 [Gleanvolt.Inverters.Hosting README](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Inverters.Hosting/README.md).
 The contract is in Gleanvolt's [docs/PROVIDERS.md](https://github.com/mpospisil/gleanvolt/blob/main/docs/PROVIDERS.md#the-inverter-kind).
 An inverter worth having here is welcome as a pull request.
