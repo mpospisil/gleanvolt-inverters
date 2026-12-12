@@ -59,7 +59,7 @@ yet, pack them from Gleanvolt's source into `artifacts/feed/`, which `NuGet.conf
 cd ../gleanvolt
 for p in Gleanvolt.Modbus Gleanvolt.Providers.Contracts Gleanvolt.Providers.Client Gleanvolt.Providers.Server \
          Gleanvolt.Providers.Testing Gleanvolt.Plugins.Hosting Gleanvolt.Devices.Hosting Gleanvolt.Inverters.Hosting; do
-  dotnet pack src/$p -c Release -p:Version=1.5.0-preview.3 -o ../gleanvolt-inverters/artifacts/feed
+  dotnet pack src/$p -c Release -p:Version=1.5.1-preview.1 -o ../gleanvolt-inverters/artifacts/feed
 done
 cd ../gleanvolt-inverters
 NUGET_PACKAGES=$PWD/artifacts/packages dotnet test Gleanvolt.Inverters.slnx
