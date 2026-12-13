@@ -54,7 +54,7 @@ The SDongle serves very few Modbus clients, and the EMMA exactly one. The plugin
 
 ### Behind an EMMA
 
-Set `HuaweiInverter__Topology` to `emma`. If you turn on Gleanvolt's battery hold, switch off the EMMA's **AI energy
+Set `HuaweiInverter__Topology` to `emma` (`PV_INVERTER_TOPOLOGY=emma` with Gleanvolt's deploy scripts). If you turn on Gleanvolt's battery hold, switch off the EMMA's **AI energy
 optimisation** and set it to **maximum self-consumption**: only one system may schedule the battery. With the hold
 off, Gleanvolt only reads, and the EMMA's settings don't matter.
 
