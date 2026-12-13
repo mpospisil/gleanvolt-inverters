@@ -15,10 +15,45 @@ with a Huawei smart meter (DTSU666-H or DDSU666-H) or an EMMA. Export control is
 
 ## Before you start
 
-- **Modbus TCP on**, in the FusionSolar app: the SDongle's settings (or the EMMA's). Port 502.
-- The **unit id**: 1 through the SDongle; behind an EMMA, the one the EMMA assigned to the inverter.
-- A **fixed address** in your router.
+You need:
+
+- A **LUNA2000 battery**. Several towers report as one battery.
+- A **Huawei smart meter at the grid connection**: DTSU666-H (three-phase) or DDSU666-H (single-phase), wired to the
+  inverter. Behind an EMMA, the EMMA's built-in sensor does this. Without a meter there is no grid figure, and every
+  surplus Gleanvolt computes is wrong.
+- The inverter's **SDongle** (SDongleA-05) on your network, or an **EMMA** energy manager.
+- The **installer account** for the FusionSolar app. Ask your installer if you don't have it.
+- A **fixed address** for the SDongle or the EMMA in your router.
 - **Gleanvolt 1.5** or later, which reads its inverter only through a plugin.
+
+### Turn on Modbus TCP
+
+It is off from the factory. Until it is on, the port answers but refuses Modbus, and the plugin's search finds the
+port but gets no reply.
+
+- **SDongle:** in the FusionSolar app, open **Device commissioning** for the inverter and sign in as the installer.
+  Under **Settings → Communication configuration → Dongle parameter settings → Modbus TCP**, choose
+  **Enable (Unrestricted)**. The restricted setting answers only the addresses on its list.
+- **EMMA:** open the EMMA's commissioning page as the installer, and turn it on under **Commission device →
+  Communication settings → Modbus TCP**.
+
+The **unit id** is 1 through the SDongle; behind an EMMA, the one the EMMA gave the inverter (usually 1).
+
+### Only one program at a time
+
+The SDongle serves very few Modbus clients, and the EMMA exactly one. The plugin keeps its connection open, so:
+
+- **Home Assistant's `huawei_solar` integration competes for the same connection.** Run one or the other, or put a
+  Modbus proxy in front and point both at it.
+- The SDongle now and then sends another client's reply to the plugin. The plugin ignores it and asks again, which
+  slows the poll.
+- Stop the plugin while something else searches the network, or that search finds the port taken.
+
+### Behind an EMMA
+
+Set `HuaweiInverter__Topology` to `emma`. If you turn on Gleanvolt's battery hold, switch off the EMMA's **AI energy
+optimisation** and set it to **maximum self-consumption**: only one system may schedule the battery. With the hold
+off, Gleanvolt only reads, and the EMMA's settings don't matter.
 
 ## Run it
 
@@ -62,6 +97,8 @@ evcc does. It is a lasting setting: if nothing wrote it back, the battery would 
 - A command in dry run writes nothing. A hold a live command left on the inverter is still written back when dry
   run is switched on: that only undoes Gleanvolt's own change.
 
+If the plugin is removed for good while a hold is on, set the maximum discharging power back in the FusionSolar app.
+
 Reading and searching write nothing.
 
 ## Settings
@@ -73,3 +110,10 @@ Under the `HuaweiInverter` section (`HuaweiInverter__Host` as an environment var
 | `Host` | | The SDongle's or the EMMA's `address:port`. The page saves it. |
 | `UnitId` | 1 | The inverter's Modbus unit id. The page saves it. |
 | `Topology` | `dongle` | `dongle`, or `emma` behind an EMMA. Read at start; anything else stops the plugin. |
+
+## Help make it verified
+
+Nobody on the project has a Huawei yet. On the plugin's page, under **Settings → Inverter**, take a **register
+snapshot** twice: at night with the battery idle and the house importing, and with the battery charging. Attach both to
+[Gleanvolt issue #325](https://github.com/mpospisil/gleanvolt/issues/325), and say whether the grid and battery figures
+match the FusionSolar app, sign included. The snapshot leaves out the serial number.

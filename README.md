@@ -1,20 +1,49 @@
 # Gleanvolt inverter plugins
 
-The solar inverter plugins for [Gleanvolt](https://github.com/mpospisil/gleanvolt), the solar EV-charging controller.
-In Gleanvolt every inverter is a plugin: a small program for one inverter family, with its own page for the inverter's
-address and settings, that connects to Gleanvolt and asks to be paired. Gleanvolt reads the inverter through it on every
-poll and decides; the plugin reads the inverter, holds the home battery and switches grid export when Gleanvolt asks.
-An inverter fix ships here, without a Gleanvolt release.
+[Gleanvolt](https://github.com/mpospisil/gleanvolt) charges an electric car from your own solar power. It talks to
+your inverter through a **plugin**: a small program for one inverter family. The plugin reads the sun, the grid, the
+home battery and its charge, and holds the battery or switches grid export when Gleanvolt asks. Gleanvolt does the
+planning. This repository holds the inverter plugins, and an inverter fix ships here without a Gleanvolt release.
 
-| Plugin | Inverters | Over | Image | Page |
-|---|---|---|---|---|
-| [solax-inverter](solax-inverter/README.md) | SolaX X1/X3 hybrid (Gen4 and later) | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-solax-inverter` | 8107 |
-| [huawei-inverter](huawei-inverter/README.md) | Huawei SUN2000 with a battery (expected, not verified) | Modbus TCP | `ghcr.io/mpospisil/gleanvolt-plugin-huawei-inverter` | 8108 |
+## The plugins
 
-Each is released on its own, by a tag `<name>-v<version>` such as `solax-inverter-v1.0.0`, through
+Each plugin's README is its setup page: the models, what to turn on in the inverter, and how to start the plugin.
+
+| Plugin | Inverters | Status |
+|---|---|---|
+| [huawei-inverter](huawei-inverter/README.md) | Huawei SUN2000 hybrids with a LUNA2000 battery, also behind an EMMA | Expected, not yet run on a device |
+| [solax-inverter](solax-inverter/README.md) | SolaX X1/X3 hybrids (Gen4 and later), and the same inverters sold as Tigo, Qcells and Dražice | **Verified** on the X3-HYB-G4 PRO; the others expected |
+
+**Verified** means run on a real installation; **expected** means built from the manufacturer's documentation and
+not yet run on one.
+
+## Plugins by other authors
+
+| Plugin | Inverters | Repository |
+|---|---|---|
+
+None yet. Wrote one in your own repository? [Open an issue](https://github.com/mpospisil/gleanvolt-inverters/issues)
+to have it listed here.
+
+## Your inverter isn't here?
+
+You can add it. With an AI agent such as Claude Code, the
+[gleanvolt-inverter-plugin](https://github.com/mpospisil/gleanvolt/blob/main/skills/gleanvolt-inverter-plugin/SKILL.md)
+skill writes the plugin with you and tests it on your inverter. In .NET, start from the plugin here that is closest
+to yours. Either way, [Add your own device](https://mpospisil.github.io/gleanvolt/latest/en/devices/add-your-own/) in
+Gleanvolt's manual has the steps. Then hand it in as a pull request here: it is reviewed and released with the others.
+
+## Releases
+
+Each plugin is released on its own, by a tag `<name>-v<version>` such as `solax-inverter-v1.0.0`, through
 [gleanvolt-plugin-release](https://github.com/mpospisil/gleanvolt-plugin-release), as an image (`linux/amd64`,
-`linux/arm64`), a `.deb` (amd64, arm64) and a self-contained zip (`win-x64`, `linux-x64`, `linux-arm64`). Each
-folder's README says how to run it. Gleanvolt 1.5 or later (inverter contract 1.0).
+`linux/arm64`), a `.deb` (amd64, arm64) and a self-contained zip (`win-x64`, `linux-x64`, `linux-arm64`). Gleanvolt
+1.5 or later (inverter contract 1.0).
+
+| Plugin | Image | Page |
+|---|---|---|
+| huawei-inverter | `ghcr.io/mpospisil/gleanvolt-plugin-huawei-inverter` | 8108 |
+| solax-inverter | `ghcr.io/mpospisil/gleanvolt-plugin-solax-inverter` | 8107 |
 
 ## What a plugin must never leave behind
 
