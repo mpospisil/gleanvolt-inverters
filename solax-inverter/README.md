@@ -74,6 +74,9 @@ three-phase models, so a single-phase inverter might refuse the whole block. Unt
   is depends on the model and its firmware; it may be behind an installer password, so ask your installer.
 - **Only one program controls it.** Switch off Home Assistant's SolaX integration, evcc or anything else that talks
   Modbus to the inverter: some dongles accept only one connection, and the plugin keeps its open.
+- **A way onto the network.** G2 and G3 hybrids have Ethernet built in. G4 and later need the LAN port or a
+  **Pocket WiFi 3.0 or newer** dongle: **PocketLAN doesn't provide Modbus**. An RS485-only unit works through an
+  RS485-to-Ethernet gateway set up as a Modbus TCP server on port 502.
 - A **fixed address** in your router.
 - **Gleanvolt 1.5** or later, which reads its inverter only through a plugin.
 
