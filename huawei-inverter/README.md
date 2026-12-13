@@ -13,6 +13,9 @@ battery and its state of charge for Gleanvolt, and holds the battery when Gleanv
 Three-phase SUN2000-KTL-M1 and -MAP0, single-phase -KTL-L1 and -LC0: any model whose name starts with `SUN2000`,
 with a Huawei smart meter (DTSU666-H or DDSU666-H) or an EMMA. Export control isn't offered.
 
+Not supported: the larger SUN2000 models (M2 and up), the SmartLogger, the FusionSolar cloud API and direct RS485.
+The inverter reports no output per phase, so Gleanvolt's unmetered-phase correction isn't available.
+
 ## Before you start
 
 You need:
