@@ -71,7 +71,7 @@ own unchanged.
 
 Start from a folder here and follow the
 [Gleanvolt.Inverters.Hosting README](https://github.com/mpospisil/gleanvolt/blob/main/src/Gleanvolt.Inverters.Hosting/README.md).
-The contract is in Gleanvolt's [docs/PROVIDERS.md](https://github.com/mpospisil/gleanvolt/blob/main/docs/PROVIDERS.md#the-inverter-kind).
+The contract is in Gleanvolt's [Writing a plugin](https://github.com/mpospisil/gleanvolt/blob/main/docs/WRITING_A_PLUGIN.md#the-inverter-kind).
 An inverter worth having here is welcome as a pull request.
 
 ## Building
